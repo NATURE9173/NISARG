@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Triathlon & Endurance</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Goal</h3>
+      <p class="muted">{{ triathlon.goal }}</p>
+    </div>
+    <div class="card">
+      <h3>Achievements</h3>
+      <p class="muted">{{ triathlon.best_result }}</p>
+    </div>
+  </div>
+{% endblock %}

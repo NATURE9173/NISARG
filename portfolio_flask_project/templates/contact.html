@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Contact</h2>
+  <div class="grid">
+    <div class="card">
+      <form method="post" action="{{ url_for('contact') }}">
+        <div style="margin-bottom:8px"><input class="input" name="name" placeholder="Your name" required></div>
+        <div style="margin-bottom:8px"><input class="input" name="email" placeholder="Your email" required></div>
+        <div style="margin-bottom:8px"><textarea name="message" placeholder="Message" required></textarea></div>
+        <div><button class="cta" style="border:none;padding:10px 12px;border-radius:8px;background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#071124">Send message</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Other ways</h3>
+      <p class="small muted">Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p class="small muted">LinkedIn: <a href="{{ site.linkedin }}">Profile</a></p>
+    </div>
+  </div>
+{% endblock %}

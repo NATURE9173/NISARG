@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <div class="left">
+      <h2>Hi — I'm {{ site.name }}</h2>
+      <p class="muted">Software engineer, researcher & triathlon enthusiast. I build reliable web apps and research systems (Python, Flask).</p>
+      <div class="cta">
+        <a href="{{ url_for('projects') }}">Explore Projects</a>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <h3>Quick facts</h3>
+        <div class="small muted">Location</div>
+        <div>{{ site.location }}</div>
+        <div style="height:12px"></div>
+        <div class="small muted">Email</div>
+        <div>{{ site.email }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:18px">
+    <h3>Highlighted projects</h3>
+    <div class="grid">
+      {% for p in projects %}
+        <div class="card">
+          <h3>{{ p.title }}</h3>
+          <div class="small muted">{{ p.subtitle }}</div>
+          <p class="muted">{{ p.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

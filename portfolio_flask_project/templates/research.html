@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Research</h2>
+  {% for r in research %}
+    <div class="card">
+      <h3>{{ r.title }} <span class="small muted">({{ r.year }})</span></h3>
+      <p class="muted">{{ r.description }}</p>
+    </div>
+  {% endfor %}
+{% endblock %}

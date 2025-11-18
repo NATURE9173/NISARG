@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ site.name }} — {{ site.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div style="width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700">NK</div>
+          <div>
+            <h1>{{ site.name }}</h1>
+            <div class="small muted">{{ site.title }}</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('about') }}">About</a>
+          <a href="{{ url_for('projects') }}">Projects</a>
+          <a href="{{ url_for('research') }}">Research</a>
+          <a href="{{ url_for('triathlon') }}">Triathlon</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div style="margin-top:12px">
+              {% for cat,msg in messages %}
+                <div class="card">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="footer">
+        <div>{{ site.name }} • {{ site.location }} • <a href="{{ site.linkedin }}" style="color:inherit">LinkedIn</a> • <a href="mailto:{{ site.email }}" style="color:inherit">{{ site.email }}</a></div>
+        <div class="small muted">Made with Flask</div>
+      </footer>
+    </div>
+  </body>
+</html>
